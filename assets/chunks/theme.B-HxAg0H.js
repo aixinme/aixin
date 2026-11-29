@@ -321,7 +321,7 @@ name: Deploy VitePress site to Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main, master]
   workflow_dispatch:
 
 permissions:
@@ -345,24 +345,42 @@ jobs:
         with:
           fetch-depth: 0 # 启用 lastUpdated 时需要完整 git 历史
 
-      - name: Setup Node
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Setup Node (source mode)
+        if: hashFiles('package.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
 
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build with VitePress
-        run: npm run docs:build
+      # 兼容两种仓库：有 package.json 时从源码构建；只有 dist 产物时直接打包根目录
+      - name: Build from source or stage uploaded dist
+        run: |
+          set -euo pipefail
+          if [ -f package.json ]; then
+            echo "Mode: source repository"
+            npm ci
+            npm run docs:build
+            SITE_DIR="docs/.vitepress/dist"
+          else
+            echo "Mode: pre-built dist at repository root"
+            SITE_DIR=".site-out"
+            mkdir -p "$SITE_DIR"
+            for entry in * .[!.]* ..?*; do
+              [ -e "$entry" ] || continue
+              case "$entry" in
+                .git|.github|.site-out) continue ;;
+              esac
+              cp -a "$entry" "$SITE_DIR/"
+            done
+          fi
+          echo "SITE_DIR=$SITE_DIR" >> "$GITHUB_ENV"
 
       - name: Add 404 fallback for cleanUrls
         run: |
-          cat > docs/.vitepress/dist/404.html <<'EOF'
+          cat > "$SITE_DIR/404.html" <<'EOF'
           <!doctype html>
           <html lang="zh-CN">
           <head>
@@ -382,12 +400,12 @@ jobs:
           <body>页面跳转中…</body>
           </html>
           EOF
-          touch docs/.vitepress/dist/.nojekyll
+          touch "$SITE_DIR/.nojekyll"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/.vitepress/dist
+          path: \${{ env.SITE_DIR }}
 
   deploy:
     needs: build
@@ -404,19 +422,20 @@ jobs:
 要点：
 
 - \`permissions\` 三项缺一不可，否则 Pages 部署会报权限错误。
-- 上传路径必须是 \`docs/.vitepress/dist\`。
-- 默认分支是 \`main\`；如果仓库用的是 \`master\`，把 \`branches: [main]\` 改成 \`branches: [master]\`。
-- 若仓库用了 pnpm/yarn，把 \`npm ci\` / \`npm run docs:build\` 换成对应命令，并把 \`cache\` 改成 \`pnpm\` / \`yarn\`。
+- 工作流同时监听 \`main\` 和 \`master\`；推送到任一分支都会部署。
+- 仓库里有 \`package.json\` 时走源码模式：\`npm ci\` → \`npm run docs:build\` → 上传 \`docs/.vitepress/dist\`。
+- 仓库里只有构建产物（\`index.html\`、\`assets/\` 直接在仓库根目录）时走 dist 模式：自动复制到 \`.site-out/\` 并上传，跳过 Node 安装和构建，也不会把 \`.git\` / \`.github\` 传上去。
+- 若仓库用了 pnpm/yarn，把源码模式里的 \`npm ci\` / \`npm run docs:build\` 换成对应命令，并把 \`cache\` 改成 \`pnpm\` / \`yarn\`。
 
 ### 4. 在仓库启用 Pages 并发布
 
 1. 打开仓库 **Settings → Pages**。
 2. **Build and deployment → Source** 选择 **GitHub Actions**。
-3. 确认 \`package-lock.json\` 已提交（\`npm ci\` 依赖它）。
-4. 推送到 \`main\` 分支，在 **Actions** 页签可看到部署进度。
+3. 源码模式要确认 \`package-lock.json\` 已提交（\`npm ci\` 依赖它）；dist 模式不需要。
+4. 推送到 \`main\` 或 \`master\`，在 **Actions** 页签可看到 \`Deploy VitePress site to Pages\` 的部署进度。
 5. 完成后访问 \`https://<用户名>.github.io/<仓库名>/\`。
 
-后续每次推到 \`main\` 都会自动重新构建并发布。
+后续每次推送都会自动重新构建并发布。当前 \`aixinme/aixin\` 仓库默认分支是 \`master\`，且仓库里只放了 dist 产物，所以走的是 dist 模式；如果保持 **Deploy from a branch**，则直接以 \`master\` 根目录作为站点目录也能正常显示。两种模式不要混用：切到 GitHub Actions 后，后续更新以 Actions 部署的产物为准。
 
 ### 5. GitHub Pages 注意事项
 
@@ -435,7 +454,7 @@ jobs:
 **GitHub Pages 上点击站内链接正常，但刷新文章页 404？** 这是 \`cleanUrls: true\` 与 GitHub Pages 无重写能力导致的，按「六、2 / 六、3」在工作流构建后覆盖 \`dist/404.html\` 即可。
 
 **想关闭某类页面？** 删除对应的 Markdown 入口页（如 \`archives.md\`）并同步修改 \`SiteHeader.vue\` 的导航配置来源，也就是 \`config.mts\` 中的 \`nav*\` 文案对应项。
-`,readingMinutes:23},{title:`Springboot 异步方法`,date:`2025-06-12`,path:`/posts/backend/springboot-async`,category:`后端开发`,categorySlug:`backend`,tags:[`Springboot`],summary:`Springboot异步方法使用教程`,content:`
+`,readingMinutes:24},{title:`Springboot 异步方法`,date:`2025-06-12`,path:`/posts/backend/springboot-async`,category:`后端开发`,categorySlug:`backend`,tags:[`Springboot`],summary:`Springboot异步方法使用教程`,content:`
 ## 异步调用应用场景
 
 在SpringBoot的日常开发中，一般都是同步调用的。但实际中有很多场景非常适合使用异步来处理，如：注册新用户，送100个积分；或下单成功，发送push消息等等。
