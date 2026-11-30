@@ -1,4 +1,4 @@
-import{A as e,B as t,C as n,D as r,E as i,F as a,G as o,H as s,I as c,K as l,L as u,N as d,P as f,R as p,S as m,T as h,U as g,W as _,b as v,f as y,g as b,j as x,k as S,l as C,u as w,w as T,x as E,z as D}from"./framework.Cm2t3ur1.js";var O=`aixinblog-lang`,k=g(``),A=!1;function j(e){if(A||!e)return;A=!0;let t=e.languages.map(e=>e.code),n=typeof localStorage>`u`?``:localStorage.getItem(O)??``;k.value=t.includes(n)?n:e.defaultLang;let r=e.languages.find(e=>e.code===k.value);r&&typeof document<`u`&&(document.documentElement.lang=r.lang??r.code)}function M(){let{theme:e}=b(),t=n(()=>e.value?.i18n);j(t.value);let r=n(()=>t.value?.languages??[]),i=n({get:()=>k.value,set:e=>s(e)}),a=n(()=>{let e=t.value?.defaultLang;return(r.value.find(t=>t.code===e)??r.value[0])?.texts??{}}),o=n(()=>{let e=r.value.find(e=>e.code===k.value);return{...a.value,...e?.texts??{}}});function s(e){let t=r.value.find(t=>t.code===e);t&&(k.value=t.code,typeof localStorage<`u`&&localStorage.setItem(O,t.code),typeof document<`u`&&(document.documentElement.lang=t.lang??t.code))}function c(e,t){return e.replace(/\{(\w+)\}/g,(e,n)=>String(t[n]??``))}return{texts:o,languages:r,currentLang:i,setLang:s,format:c}}var N={class:`header-nav`},P={class:`logo-switches`},F=[`href`],I=[`src`,`alt`],L={class:`logo-text`},R=[`aria-label`,`title`],ee={key:0,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`1.8`,"stroke-linecap":`round`},te={key:1,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`1.8`,"stroke-linecap":`round`,"stroke-linejoin":`round`},ne=[`title`],re={class:`sr-only`},ie=[`aria-label`,`value`],ae=[`value`],oe={class:`menu`},z=[`href`,`onClick`],B={class:`header-search`},V=[`placeholder`,`aria-label`],H=[`aria-label`,`title`],U=x({__name:`SiteHeader`,setup(e){let t=C(),i=w(),{texts:a,languages:d,currentLang:p,setLang:h}=M(),b=g(!1);f(()=>{b.value=document.documentElement.classList.contains(`dark`)});function x(){b.value=!b.value,document.documentElement.classList.toggle(`dark`,b.value),localStorage.setItem(`vitepress-theme-appearance`,b.value?`dark`:`light`)}let S=n(()=>[{text:a.value.navHome,href:`/`},{text:a.value.navArchives,href:`/archives`},{text:a.value.navCategories,href:`/categories`},{text:a.value.navTags,href:`/tags`},{text:a.value.navAbout,href:`/about`}]),D=e=>{let n=y(e);return e===`/`?t.path===n:t.path.startsWith(n)},O=e=>i.go(y(e)),k=g(``);function A(){let e=k.value.trim(),t=y(e?`/search?q=${encodeURIComponent(e)}`:`/search`);window.location.href=t}function j(e){h(e.target.value)}return(e,t)=>(c(),r(`header`,null,[T(`nav`,N,[T(`div`,P,[T(`a`,{class:`logo`,href:_(y)(`/`),onClick:t[0]||=E(e=>O(`/`),[`prevent`])},[T(`img`,{class:`logo-img`,src:_(y)(`/logo.svg`),alt:_(a).brand},null,8,I),T(`span`,L,l(_(a).brand),1)],8,F),T(`button`,{type:`button`,class:`theme-toggle group`,"aria-label":b.value?_(a).toggleToLight:_(a).toggleToDark,title:b.value?_(a).toggleToLight:_(a).toggleToDark,onClick:x},[b.value?(c(),r(`svg`,te,[...t[3]||=[T(`path`,{d:`M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z`},null,-1)]])):(c(),r(`svg`,ee,[...t[2]||=[T(`circle`,{cx:`12`,cy:`12`,r:`4`},null,-1),T(`path`,{d:`M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4`},null,-1)]]))],8,R),T(`label`,{class:`lang-switch`,title:_(a).language},[T(`span`,re,l(_(a).language),1),T(`select`,{class:`lang-select`,"aria-label":_(a).language,value:_(p),onChange:j},[(c(!0),r(m,null,u(_(d),e=>(c(),r(`option`,{key:e.code,value:e.code},l(e.label),9,ae))),128))],40,ie),t[4]||=T(`svg`,{viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"stroke-linejoin":`round`,"aria-hidden":`true`},[T(`path`,{d:`m6 9 6 6 6-6`})],-1)],8,ne)]),T(`ul`,oe,[(c(!0),r(m,null,u(S.value,e=>(c(),r(`li`,{key:e.href},[T(`a`,{href:_(y)(e.href),class:o(D(e.href)?`active`:``),onClick:E(t=>O(e.href),[`prevent`])},l(e.text),11,z)]))),128)),T(`li`,B,[T(`form`,{class:`searchbox`,role:`search`,onSubmit:E(A,[`prevent`])},[t[6]||=T(`svg`,{class:`searchbox-icon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"aria-hidden":`true`},[T(`circle`,{cx:`11`,cy:`11`,r:`7`}),T(`path`,{d:`m20 20-3.6-3.6`})],-1),s(T(`input`,{"onUpdate:modelValue":t[1]||=e=>k.value=e,type:`search`,placeholder:_(a).searchPlaceholder,"aria-label":_(a).searchAria},null,8,V),[[v,k.value]]),T(`button`,{type:`submit`,"aria-label":_(a).searchAria,title:_(a).searchAria},[...t[5]||=[T(`svg`,{viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"stroke-linejoin":`round`},[T(`path`,{d:`M5 12h14M13 6l6 6-6 6`})],-1)]],8,H)],32)])])])]))}}),W={class:`footer`},G=[`aria-label`,`title`],K=x({__name:`SiteFooter`,setup(e){let{texts:t}=M(),n=new Date().getFullYear(),i=g(!0),s=()=>{i.value=window.scrollY<300};function u(){window.scrollTo({top:0,behavior:`smooth`})}return f(()=>{s(),window.addEventListener(`scroll`,s,{passive:!0})}),a(()=>window.removeEventListener(`scroll`,s)),(e,a)=>(c(),r(m,null,[T(`footer`,W,[T(`span`,null,l(_(t).copyrightPrefix)+l(_(n))+` `+l(_(t).brand),1),a[0]||=T(`span`,null,` · `,-1),T(`span`,null,l(_(t).poweredBy),1)]),T(`button`,{type:`button`,class:o([`top-link`,i.value?`hidden`:``]),"aria-label":_(t).backToTop,title:_(t).backToTop,onClick:u},[...a[1]||=[T(`svg`,{viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"stroke-linejoin":`round`},[T(`path`,{d:`M12 19V5M5 12l7-7 7 7`})],-1)]],10,G)],64))}}),q=[{title:`VitePress 博客主题使用与服务器部署指南`,date:`2026-11-29`,path:`/posts/tools/vitepress-theme-guide`,category:`工具效率`,categorySlug:`tools`,tags:[`VitePress`],summary:`把这个 VitePress 主题用到新建项目里：目录结构、config.mts 配置、多语言维护、本地构建、Nginx 服务器部署与 GitHub Pages 部署。`,content:`
+import{A as e,B as t,C as n,D as r,E as i,F as a,G as o,H as s,I as c,K as l,L as u,N as d,P as f,R as p,S as m,T as h,U as g,W as _,b as v,f as y,g as b,j as x,k as S,l as C,u as w,w as T,x as E,z as D}from"./framework.Cm2t3ur1.js";var O=`lazyblog-lang`,k=g(``),A=!1;function j(e){if(A||!e)return;A=!0;let t=e.languages.map(e=>e.code),n=typeof localStorage>`u`?``:localStorage.getItem(O)??``;k.value=t.includes(n)?n:e.defaultLang;let r=e.languages.find(e=>e.code===k.value);r&&typeof document<`u`&&(document.documentElement.lang=r.lang??r.code)}function M(){let{theme:e}=b(),t=n(()=>e.value?.i18n);j(t.value);let r=n(()=>t.value?.languages??[]),i=n({get:()=>k.value,set:e=>s(e)}),a=n(()=>{let e=t.value?.defaultLang;return(r.value.find(t=>t.code===e)??r.value[0])?.texts??{}}),o=n(()=>{let e=r.value.find(e=>e.code===k.value);return{...a.value,...e?.texts??{}}});function s(e){let t=r.value.find(t=>t.code===e);t&&(k.value=t.code,typeof localStorage<`u`&&localStorage.setItem(O,t.code),typeof document<`u`&&(document.documentElement.lang=t.lang??t.code))}function c(e,t){return e.replace(/\{(\w+)\}/g,(e,n)=>String(t[n]??``))}return{texts:o,languages:r,currentLang:i,setLang:s,format:c}}var N={class:`header-nav`},P={class:`logo-switches`},F=[`href`],I=[`src`,`alt`],L={class:`logo-text`},R=[`aria-label`,`title`],ee={key:0,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`1.8`,"stroke-linecap":`round`},te={key:1,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`1.8`,"stroke-linecap":`round`,"stroke-linejoin":`round`},ne=[`title`],re={class:`sr-only`},ie=[`aria-label`,`value`],ae=[`value`],oe={class:`menu`},z=[`href`,`onClick`],B={class:`header-search`},V=[`placeholder`,`aria-label`],H=[`aria-label`,`title`],U=x({__name:`SiteHeader`,setup(e){let t=C(),i=w(),{texts:a,languages:d,currentLang:p,setLang:h}=M(),b=g(!1);f(()=>{b.value=document.documentElement.classList.contains(`dark`)});function x(){b.value=!b.value,document.documentElement.classList.toggle(`dark`,b.value),localStorage.setItem(`vitepress-theme-appearance`,b.value?`dark`:`light`)}let S=n(()=>[{text:a.value.navHome,href:`/`},{text:a.value.navArchives,href:`/archives`},{text:a.value.navCategories,href:`/categories`},{text:a.value.navTags,href:`/tags`},{text:a.value.navAbout,href:`/about`}]),D=e=>{let n=y(e);return e===`/`?t.path===n:t.path.startsWith(n)},O=e=>i.go(y(e)),k=g(``);function A(){let e=k.value.trim(),t=y(e?`/search?q=${encodeURIComponent(e)}`:`/search`);window.location.href=t}function j(e){h(e.target.value)}return(e,t)=>(c(),r(`header`,null,[T(`nav`,N,[T(`div`,P,[T(`a`,{class:`logo`,href:_(y)(`/`),onClick:t[0]||=E(e=>O(`/`),[`prevent`])},[T(`img`,{class:`logo-img`,src:_(y)(`/logo.svg`),alt:_(a).brand},null,8,I),T(`span`,L,l(_(a).brand),1)],8,F),T(`button`,{type:`button`,class:`theme-toggle group`,"aria-label":b.value?_(a).toggleToLight:_(a).toggleToDark,title:b.value?_(a).toggleToLight:_(a).toggleToDark,onClick:x},[b.value?(c(),r(`svg`,te,[...t[3]||=[T(`path`,{d:`M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z`},null,-1)]])):(c(),r(`svg`,ee,[...t[2]||=[T(`circle`,{cx:`12`,cy:`12`,r:`4`},null,-1),T(`path`,{d:`M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4`},null,-1)]]))],8,R),T(`label`,{class:`lang-switch`,title:_(a).language},[T(`span`,re,l(_(a).language),1),T(`select`,{class:`lang-select`,"aria-label":_(a).language,value:_(p),onChange:j},[(c(!0),r(m,null,u(_(d),e=>(c(),r(`option`,{key:e.code,value:e.code},l(e.label),9,ae))),128))],40,ie),t[4]||=T(`svg`,{viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"stroke-linejoin":`round`,"aria-hidden":`true`},[T(`path`,{d:`m6 9 6 6 6-6`})],-1)],8,ne)]),T(`ul`,oe,[(c(!0),r(m,null,u(S.value,e=>(c(),r(`li`,{key:e.href},[T(`a`,{href:_(y)(e.href),class:o(D(e.href)?`active`:``),onClick:E(t=>O(e.href),[`prevent`])},l(e.text),11,z)]))),128)),T(`li`,B,[T(`form`,{class:`searchbox`,role:`search`,onSubmit:E(A,[`prevent`])},[t[6]||=T(`svg`,{class:`searchbox-icon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"aria-hidden":`true`},[T(`circle`,{cx:`11`,cy:`11`,r:`7`}),T(`path`,{d:`m20 20-3.6-3.6`})],-1),s(T(`input`,{"onUpdate:modelValue":t[1]||=e=>k.value=e,type:`search`,placeholder:_(a).searchPlaceholder,"aria-label":_(a).searchAria},null,8,V),[[v,k.value]]),T(`button`,{type:`submit`,"aria-label":_(a).searchAria,title:_(a).searchAria},[...t[5]||=[T(`svg`,{viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"stroke-linejoin":`round`},[T(`path`,{d:`M5 12h14M13 6l6 6-6 6`})],-1)]],8,H)],32)])])])]))}}),W={class:`footer`},G=[`aria-label`,`title`],K=x({__name:`SiteFooter`,setup(e){let{texts:t}=M(),n=new Date().getFullYear(),i=g(!0),s=()=>{i.value=window.scrollY<300};function u(){window.scrollTo({top:0,behavior:`smooth`})}return f(()=>{s(),window.addEventListener(`scroll`,s,{passive:!0})}),a(()=>window.removeEventListener(`scroll`,s)),(e,a)=>(c(),r(m,null,[T(`footer`,W,[T(`span`,null,l(_(t).copyrightPrefix)+l(_(n))+` `+l(_(t).brand),1),a[0]||=T(`span`,null,` · `,-1),T(`span`,null,l(_(t).poweredBy),1)]),T(`button`,{type:`button`,class:o([`top-link`,i.value?`hidden`:``]),"aria-label":_(t).backToTop,title:_(t).backToTop,onClick:u},[...a[1]||=[T(`svg`,{viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,"stroke-width":`2`,"stroke-linecap":`round`,"stroke-linejoin":`round`},[T(`path`,{d:`M12 19V5M5 12l7-7 7 7`})],-1)]],10,G)],64))}}),q=[{title:`VitePress 博客主题使用与服务器部署指南`,date:`2026-11-29`,path:`/posts/tools/vitepress-theme-guide`,category:`工具效率`,categorySlug:`tools`,tags:[`VitePress`],summary:`把这个 VitePress 主题用到新建项目里：目录结构、config.mts 配置、多语言维护、本地构建、Nginx 服务器部署与 GitHub Pages 部署。`,content:`
 这套主题基于 VitePress 1.6 + TailwindCSS 4，支持 Shiki 双主题代码高亮、KaTeX 数学公式、文章分类/标签/归档/搜索、本地全文搜索以及配置驱动的多语言切换。下面说明如何把它迁移到一个全新的 VitePress 项目并部署到服务器。
 
 ## 一、新建项目并安装依赖
@@ -121,7 +121,7 @@ interface BlogThemeConfig {
 }
 
 export default defineConfig<BlogThemeConfig>({
-  title: 'My Blog',
+  title: 'LazyBlog',
   description: 'My VitePress blog',
   lang: 'zh-CN',
   cleanUrls: true,
@@ -274,7 +274,7 @@ GitHub Pages 只提供静态文件托管，没有服务器的 URL 重写能力�
 - 仓库名是 \`<用户名>.github.io\`，或使用自定义域名部署在根路径 → 自动得到 \`base: '/'\`。
 - 需要手动指定时，在仓库 **Settings → Secrets and variables → Actions → Variables** 新增 \`BASE_PATH\`（如 \`/my-blog/\` 或 \`/\`），优先级最高。
 - 本主题所有站内链接都通过 \`withBase()\` 生成，设置 \`base\` 后会自动带上前缀，不需要改组件。
-- 两个容易漏掉的点：\`head\` 里的静态资源路径不会自动加 base，需写成 \`\`href: \`\${base}logo.svg\` \`\`；\`router.go(...)\` 也必须传 \`withBase(path)\`，否则子路径部署时点击链接会找不到页面模块。本项目仓库 \`aixinme/aixin\` 的默认 \`base\` 已固定为 \`/aixin/\`。
+- 两个容易漏掉的点：\`head\` 里的静态资源路径不会自动加 base，需写成 \`\`href: \`\${base}logo.svg\` \`\`；\`router.go(...)\` 也必须传 \`withBase(path)\`，否则子路径部署时点击链接会找不到页面模块。本项目仓库 \`url/blog\` 的默认 \`base\` 已固定为 \`/blog/\`。
 
 如果是把本主题复用到其他项目、且不使用内置工作流，也可以在 \`config.mts\` 里直接写死：
 
@@ -435,7 +435,7 @@ jobs:
 4. 推送到 \`main\` 或 \`master\`，在 **Actions** 页签可看到 \`Deploy VitePress site to Pages\` 的部署进度。
 5. 完成后访问 \`https://<用户名>.github.io/<仓库名>/\`。
 
-后续每次推送都会自动重新构建并发布。当前 \`aixinme/aixin\` 仓库默认分支是 \`master\`，且仓库里只放了 dist 产物，所以走的是 dist 模式；如果保持 **Deploy from a branch**，则直接以 \`master\` 根目录作为站点目录也能正常显示。两种模式不要混用：切到 GitHub Actions 后，后续更新以 Actions 部署的产物为准。
+后续每次推送都会自动重新构建并发布。当前 \`url/blog\` 仓库默认分支是 \`master\`，且仓库里只放了 dist 产物，所以走的是 dist 模式；如果保持 **Deploy from a branch**，则直接以 \`master\` 根目录作为站点目录也能正常显示。两种模式不要混用：切到 GitHub Actions 后，后续更新以 Actions 部署的产物为准。
 
 ### 5. GitHub Pages 注意事项
 
@@ -5634,7 +5634,7 @@ CTA分类
     
   
   参考：https://www.gfedu.cn/aqf/content_23580.shtml
-`,readingMinutes:4},{title:`静态博客Hugo安装及使用教程`,date:`2019-01-05`,path:`/posts/tools/how-to-hugo`,category:`工具效率`,categorySlug:`tools`,tags:[`Hugo`,`静态博客`],summary:`常用命令： Github Pages：发布网站内容，必须包含文件 CNAME ，内容为网站域名（不要https）：aixin.me 最新版下载地址：https://github.com/gohugoio/hugo/rel…`,content:`
+`,readingMinutes:4},{title:`静态博客Hugo安装及使用教程`,date:`2019-01-05`,path:`/posts/tools/how-to-hugo`,category:`工具效率`,categorySlug:`tools`,tags:[`Hugo`,`静态博客`],summary:`常用命令： Github Pages：发布网站内容，必须包含文件 CNAME ，内容为网站域名（不要https）：simple.com 最新版下载地址：https://github.com/gohugoio/hugo/r…`,content:`
 常用命令：
 
 \`\`\`bash
@@ -5645,9 +5645,9 @@ hugo new post/name.md
 hugo server --ignoreCache --watch
 
 // 发布网站
-hugo --baseURL=https://aixin.me/
+hugo --baseURL=https://simple.com/
 \`\`\`
-> Github Pages：发布网站内容，必须包含文件\`CNAME\`，内容为网站域名（不要https）：aixin.me
+> Github Pages：发布网站内容，必须包含文件\`CNAME\`，内容为网站域名（不要https）：simple.com
 
 ## 一、安装
 
@@ -5756,8 +5756,8 @@ description: ""
 config.yml
 
 \`\`\`
-baseURL: "https://aixin.me"
-title: Aixin.me
+baseURL: "https://simple.com"
+title: Simple
 pagination:
   pagerSize: 10
 ignoreLogs:
@@ -5781,9 +5781,9 @@ outputs:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: Aixin.me
+  title: LazyBlog.com
   description: "With love in your heart, you will meet your better self!"
-  keywords: [Blog, aixin, love]
+  keywords: [Blog, love]
   author: #作者信息
   DateFormat: "2006-01-02"
   defaultTheme: auto # dark, light
@@ -5816,13 +5816,13 @@ params:
     safari_pinned_tab: "<link / abs url>"
 
   label:
-    text: "Aixin.me"
+    text: "LazyBlog.com"
     #icon: "/images/logo.png"
     iconHeight: 35
 
   # home-info mode
   homeInfoParams:
-    Title: Welcome to Aixin.me ❤️
+    Title: Welcome to MyBlog
     Content: >
       1. 提升胜任力，首先是动物本能，指的是生物天生具有的、未经思考的行为反应。
 
@@ -5982,7 +5982,7 @@ hugo server --disableFastRender
 网站根目录执行：
 
 \`\`\`
-hugo --baseURL=https://blog.aixin.me/
+hugo --baseURL=https://blog.simple.com/
 \`\`\`
 
 然后就会将博客发布到public目录下面
